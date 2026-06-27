@@ -1,6 +1,4 @@
 import React from "react";
-// @ts-ignore: Allow side-effect CSS import without type declarations
-import "../css/app.css";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { Link, Route, Switch, useLocation } from "react-router-dom";
 import { HomePage } from "./screens/homePage";
@@ -10,25 +8,32 @@ import { UserPage } from "./screens/userPage";
 import { HomeNavbar } from "./components/headers/HomeNavbar";
 import { OtherNavbar } from "./components/headers/OtherNavbar";
 import { Footer } from "./components/footer";
-
+// @ts-ignore: Allow side-effect CSS import without type declarations
+import "../css/app.css";
+// @ts-ignore: Allow side-effect CSS import without type declarations
+import "../css/navbar.css";
+import { HelpPage } from "./screens/helpPage";
 function App() {
   const location = useLocation();
-  console.log("lo",location);
-  return ( 
+  console.log("lo", location);
+  return (
     <>
-      {location.pathname === "/" ? <HomeNavbar/> : <OtherNavbar/>}
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
       <Switch>
         <Route path="/products">
-          <ProductsPage/>
+          <ProductsPage />
         </Route>
         <Route path="/orders">
-          <OrdersPage/>
+          <OrdersPage />
         </Route>
         <Route path="/member-page">
-          <UserPage/>
+          <UserPage />
+        </Route>
+        <Route path="/help">
+          <HelpPage />
         </Route>
         <Route path="/">
-          <HomePage/>
+          <HomePage />
         </Route>
       </Switch>
       <Footer />
