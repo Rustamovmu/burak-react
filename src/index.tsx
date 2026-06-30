@@ -1,29 +1,35 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { store } from "./app/store";
 import App from "./app/App";
 import reportWebVitals from "./reportWebVitals";
-import CssBaseline  from "@mui/material/CssBaseline";
+import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "./app/MaterialTheme"
 import { BrowserRouter as Router } from "react-router-dom";
 // @ts-ignore: Ignore missing type declarations for CSS side-effect import
 import "./css/index.css";
 
+const container = document.getElementById('root');
 
-ReactDOM.render(
+// if (!container) {
+//   throw new Error("Root container element not found");
+// }
+// @ts-ignore:
+const root = createRoot(container); 
+
+root.render(
   <React.StrictMode>
     <Provider store={store}>
       <ThemeProvider theme={theme}>
-        <CssBaseline/>
-        <Router> 
+        <CssBaseline />
+        <Router>
           <App />
         </Router>
       </ThemeProvider>
     </Provider>
   </React.StrictMode>,
-  document.getElementById("root")
 );
 
 // If you want to start measuring performance in your app, pass a function
