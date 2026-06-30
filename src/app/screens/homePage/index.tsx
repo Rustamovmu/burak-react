@@ -5,16 +5,18 @@ import NewDishes from "./NewDishes";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
+// @ts-ignore: CSS module declarations are handled by the build setup.
+import "../../../css/home.css"
 
 export default function HomePage() {
   return (
     <div className="homepage" >
-      <Statistics/>
-      <PopularDishes/>
-      <NewDishes/>
-      <Advertisement/>
-      <ActiveUsers/>
-      <Events/>
+      <Statistics />
+      <PopularDishes />
+      <NewDishes />
+      <Advertisement />
+      <ActiveUsers />
+      <Events />
     </div>
   )
 }
