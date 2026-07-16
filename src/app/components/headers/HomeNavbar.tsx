@@ -16,7 +16,7 @@ export default function HomeNavbar() {
                     </Box>
                     <Stack className="links">
                         <Box className={"hover-line"}>
-                            <NavLink to="/" activeClassName={"underline"}>Home</NavLink>
+                            <NavLink exact to="/" activeClassName={"underline"}>Home</NavLink>
                         </Box>
                         <Box className={"hover-line"}>
                             <NavLink to="/products" activeClassName={"underline"}>Products</NavLink>

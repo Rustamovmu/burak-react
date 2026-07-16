@@ -9,6 +9,7 @@ import  HomeNavbar  from "./components/headers/HomeNavbar";
 import  OtherNavbar  from "./components/headers/OtherNavbar";
 import  Footer  from "./components/footer";
 import  HelpPage  from "./screens/helpPage";
+import Test  from "./screens/Test";
 // @ts-ignore: Allow side-effect CSS import without type declarations
 import "../css/app.css";
 // @ts-ignore: Allow side-effect CSS import without type declarations
@@ -37,7 +38,8 @@ function App() {
           <HelpPage />
         </Route>
         <Route path="/">
-          <HomePage />
+          <Test />
+          {/* <HomePage /> */}
         </Route>
       </Switch>
       <Footer />
