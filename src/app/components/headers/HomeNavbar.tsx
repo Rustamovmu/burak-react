@@ -77,7 +77,7 @@ export default function HomeNavbar() {
                             A Choice is not just a choice!
                         </Box>
                         <Box className="service-txt">
-                            {count} hours service
+                            24 hours service
                         </Box>
                         <Box className="signup">
                             {!authMember ? (
