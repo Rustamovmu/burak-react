@@ -4,7 +4,7 @@ import { Product } from "./product";
 
 
 /** REACT APP STATE */
-export interface appRootState {
+export interface AppRootState {
    homePage: HomePageState;
 }
 /** HOME PAGE STATE */
