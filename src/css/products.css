@@ -447,7 +447,7 @@
   height: 329px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: end;
   background: linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0) 90.88%);
 }
 
@@ -561,7 +561,7 @@
 .products-page .product-category .category-main {
   display: flex;
   flex-direction: row;
-  justify-content: end;
+  justify-content: flex-end;
   transform: rotate(-90deg); /* Standard CSS property */
   -moz-transform: rotate(-90deg); /* Firefox */
   -ms-transform: rotate(-90deg); /* Edge */
