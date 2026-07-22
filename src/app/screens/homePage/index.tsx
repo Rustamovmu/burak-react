@@ -5,24 +5,25 @@ import NewDishes from "./NewDishes";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
-// @ts-ignore: CSS module declarations are handled by the build setup.
-import "../../../css/home.css"
-
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
-import { setPopularDishes } from "./slice";
+import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
+// @ts-ignore: CSS module declarations are handled by the build setup.
+import "../../../css/home.css"
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
+  setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
+  // setTopUsers: (data: Product[]) => dispatch(setTopUsers(data)),    
 });
 
 
 export default function HomePage() {
-  const { setPopularDishes } = actionDispatch(useDispatch());
+  const { setPopularDishes, setNewDishes } = actionDispatch(useDispatch());
   // Selector: Store => Data
   console.log(process.env.REACT_APP_API_URL);
 
@@ -33,7 +34,7 @@ export default function HomePage() {
         .getProducts({
           page: 1,
           limit:4,
-          order: "productViewa",
+          order: "productViews",
           productCollection: ProductCollection.DISH,
         })
         .then((data) => {
@@ -41,6 +42,20 @@ export default function HomePage() {
         })
         .catch((error) => {
           console.log("Error fetching popular dishes:", error);
+        });
+
+      product
+        .getProducts({
+          page: 1,
+          limit:4,
+          order: "createdAt",
+          // productCollection: ProductCollection.DISH,
+        })
+        .then((data) => {
+          setNewDishes(data);
+        })
+        .catch((error) => {
+          console.log("Error fetching new dishes:", error);
         });
   }, []);
 
