@@ -5,7 +5,9 @@ import { Product } from "./product";
 
 /** REACT APP STATE */
 export interface AppRootState {
-   homePage: HomePageState;
+  homePage: HomePageState;
+  productsPage: ProductsPageState;
+
 }
 /** HOME PAGE STATE */
 export interface HomePageState {
@@ -15,6 +17,10 @@ export interface HomePageState {
 }
 
 /** PRODUCT PAGE STATE */
-
+export interface ProductsPageState {
+  restaurant: Member | null;
+  chosenProduct: Product | null;
+  products: Product[];
+}
 
 /** ORDERS PAGE STATE */
