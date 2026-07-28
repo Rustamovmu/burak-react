@@ -9,10 +9,12 @@ interface OtherNavbarProps {
     onRemove: (item: CartItem) => void
     onDelete: (item: CartItem) => void
     onDeleteAll: () => void
+    setSignupOpen: (isOpen: boolean) => void
+    setLoginOpen: (isOpen: boolean) => void
 }
 
 export default function OtherNavbar(props: OtherNavbarProps) {
-    const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
+    const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setSignupOpen, setLoginOpen } = props;
     const authMember = true;
     return (
         <div className="other-navbar">
@@ -50,7 +52,9 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                             onDeleteAll={onDeleteAll} />
                         {!authMember ? (
                             <Box>
-                                <Button variant="contained" className="login-button">Login</Button>
+                                  <Button className="login-button" variant="contained" style={{ background: "#3776CC", color: "#f8f8ff" }} onClick={() => setLoginOpen(true)}>
+                                    Login
+                                  </Button>
                             </Box>
                         ) : (
                             <img
