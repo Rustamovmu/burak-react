@@ -31,6 +31,7 @@ import { serverApi } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import { Member } from "../../../lib/types/member";
+import { CartItem } from "../../../lib/types/search";
 
 /** REDUX SLICE*/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -44,7 +45,13 @@ const actionDispatch = (dispatch: Dispatch) => ({
 const restaurantRetriever = createSelector(retrieveRestaurant, (restaurant) => ({ restaurant })) //9
 const chosenProductRetriever = createSelector(retrieveChosenProduct, (chosenProduct) => ({ chosenProduct })) //9
 
-export default function ChosenProduct() {
+
+interface ChosenProductProps {
+  onAdd: (item: CartItem) => void
+}
+
+export default function ChosenProduct(props: ChosenProductProps) {
+  const { onAdd } = props;
 
    const { productId } = useParams<{ productId: string }>();
   const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
