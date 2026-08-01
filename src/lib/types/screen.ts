@@ -1,4 +1,5 @@
 import { Member } from "./member";
+import { Order } from "./order";
 import { Product } from "./product";
 
 
@@ -7,7 +8,7 @@ import { Product } from "./product";
 export interface AppRootState {
   homePage: HomePageState;
   productsPage: ProductsPageState;
-
+  ordersPage: OrdersPageState;
 }
 /** HOME PAGE STATE */
 export interface HomePageState {
@@ -24,3 +25,8 @@ export interface ProductsPageState {
 }
 
 /** ORDERS PAGE STATE */
+export interface OrdersPageState {
+  pausedOrders: Order[];
+  processOrders: Order[];
+  finishedOrders: Order[];
+}
