@@ -11,10 +11,10 @@ import { setNewDishes, setPopularDishes, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
 import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enum";
-// @ts-ignore: CSS module declarations are handled by the build setup.
-import "../../../css/home.css"
 import MemberService from "../../services/MemberService";
 import { Member } from "../../../lib/types/member";
+// @ts-ignore: CSS module declarations are handled by the build setup.
+import "../../../css/home.css"
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({

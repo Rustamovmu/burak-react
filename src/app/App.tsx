@@ -16,14 +16,14 @@ import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import MemberService from "./services/MemberService";
 import { useGlobals } from "./hooks/useGlobals";
+import { CartItem } from "../lib/types/search";
+import useBasket from "./hooks/useBasket";
 // @ts-ignore: Allow side-effect CSS import without type declarations
 import "../css/app.css";
 // @ts-ignore: Allow side-effect CSS import without type declarations
 import "../css/navbar.css";
 // @ts-ignore:  
 import "../css/footer.css";
-import { CartItem } from "../lib/types/search";
-import useBasket from "./hooks/useBasket";
 
 
 function App() {

@@ -1,9 +1,9 @@
 import { Route, Switch, useRouteMatch } from "react-router-dom";
 import ChosenProduct from "./ChosenProduct";
 import Products from "./Products";
+import { CartItem } from "../../../lib/types/search";
 // @ts-ignore: CSS side-effect import without type declaration
 import "../../../css/products.css";
-import { CartItem } from "../../../lib/types/search";
 
 interface ProductsPageProps {
   onAdd: (item: CartItem) => void;
