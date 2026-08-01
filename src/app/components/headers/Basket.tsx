@@ -8,7 +8,12 @@ import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
-import { serverApi } from "../../../lib/config";
+import { Messages, serverApi } from "../../../lib/config";
+import { useGlobals } from "../../hooks/useGlobals";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
+import OrderService from "../../services/OrderService";
+
+
 
 
 interface BAsketProps {
@@ -21,7 +26,7 @@ interface BAsketProps {
 
 export default function Basket(props: BAsketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props
-  const authMember = null;
+  const { authMember } = useGlobals()
   const history = useHistory();
 
 
@@ -46,6 +51,24 @@ export default function Basket(props: BAsketProps) {
     setAnchorEl(null);
   };
 
+  const ProceedOrderHandler = async () => {
+    try {
+      handleClose();
+      if (!authMember) throw new Error(Messages.error2);
+
+      const order = new OrderService();
+      await order.createOrder(cartItems);
+
+      onDeleteAll();
+
+      // REFRESH VIA CONTEXT
+      history.push("/orders");
+    } catch (err) {
+      console.log(err);
+      sweetErrorHandling(err).then();
+    }
+  };
+  
   return (
     <Box className={"hover-line"}>
       <IconButton
@@ -138,7 +161,7 @@ export default function Basket(props: BAsketProps) {
               {cartItems.length !== 0 ? (
             <Box className={"basket-order"}>
               <span className={"price"}>Total: ${totalPrice} ({itemsPrice} + {shippingCost})</span>
-              <Button startIcon={<ShoppingCartIcon />} variant={"contained"}>
+              <Button onClick={ProceedOrderHandler} startIcon={<ShoppingCartIcon />} variant={"contained"}>
                 Order
               </Button>
             </Box>
