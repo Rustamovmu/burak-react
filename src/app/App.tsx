@@ -16,8 +16,6 @@ import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import MemberService from "./services/MemberService";
 import { useGlobals } from "./hooks/useGlobals";
-import { CartItem } from "../lib/types/search";
-import useBasket from "./hooks/useBasket";
 // @ts-ignore: Allow side-effect CSS import without type declarations
 import "../css/app.css";
 // @ts-ignore: Allow side-effect CSS import without type declarations
@@ -28,7 +26,6 @@ import "../css/footer.css";
 
 function App() {
   const location = useLocation();
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket()
   const [signupOpen, setSignupOpen] = useState<boolean>(false)
   const [loginOpen, setLoginOpen] = useState<boolean>(false)
   const { setAuthMember } = useGlobals();
@@ -68,25 +65,26 @@ function App() {
     <>
       {location.pathname === "/" ?
         <HomeNavbar
-          cartItems={cartItems}
-          onAdd={onAdd}
-          onRemove={onRemove}
-          onDelete={onDelete}
-          onDeleteAll={onDeleteAll} 
+          // cartItems={cartItems}
+          // onAdd={onAdd}
+          // onRemove={onRemove}
+          // onDelete={onDelete}
+          // onDeleteAll={onDeleteAll} 
           setSignupOpen={setSignupOpen}
           setLoginOpen={setLoginOpen}
           anchorEl={anchorEl}
           handleLogoutClick={handleLogoutClick}
           handleCloseLogout={handleCloseLogout}
           handleLogoutRequest={handleLogoutRequest}
+
           />
         :
         <OtherNavbar
-          cartItems={cartItems}
-          onAdd={onAdd}
-          onRemove={onRemove}
-          onDelete={onDelete}
-          onDeleteAll={onDeleteAll}
+          // cartItems={cartItems}
+          // onAdd={onAdd}
+          // onRemove={onRemove}
+          // onDelete={onDelete}
+          // onDeleteAll={onDeleteAll}
           setSignupOpen={setSignupOpen}
           setLoginOpen={setLoginOpen}
           anchorEl={anchorEl}
@@ -96,7 +94,7 @@ function App() {
            />}
       <Switch>
         <Route path="/products">
-          <ProductsPage onAdd={onAdd} />
+          <ProductsPage />
         </Route>
         <Route path="/orders">
           <OrdersPage />
@@ -124,7 +122,6 @@ function App() {
 
 
 export default App;
-
 
 
 

@@ -16,19 +16,21 @@ import OrderService from "../../services/OrderService";
 
 
 
-interface BasketProps {
-  cartItems: CartItem[];
-  onAdd: (item: CartItem) => void
-  onRemove: (item: CartItem) => void
-  onDelete: (item: CartItem) => void
-  onDeleteAll: () => void
-}
+// interface BasketProps {
+//   cartItems: CartItem[];
+//   onAdd: (item: CartItem) => void
+//   onRemove: (item: CartItem) => void
+//   onDelete: (item: CartItem) => void
+//   onDeleteAll: () => void
+// }
 
-export default function Basket(props: BasketProps) {
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props
-  const { authMember, setOrderBuilder, } = useGlobals()
+
+
+export default function Basket() {
+  // const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props
+  const { authMember, setOrderBuilder, basket } = useGlobals()
   const history = useHistory();
-
+  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = basket;
 
 
   const itemsPrice = cartItems.reduce((a: number, c: CartItem) => {

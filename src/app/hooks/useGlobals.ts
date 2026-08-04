@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { Member } from "../../lib/types/member";
+import { BasketInterface } from "../../lib/types/basket";
 
 
 interface GlobalInterface {
@@ -7,6 +8,7 @@ interface GlobalInterface {
     setAuthMember: (member: Member | null) => void;
     orderBuilder: Date;
     setOrderBuilder: (input: Date) => void;
+    basket: BasketInterface;
 }
 
 

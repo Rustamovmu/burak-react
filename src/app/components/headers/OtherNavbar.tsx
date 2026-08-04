@@ -7,11 +7,11 @@ import { serverApi } from "../../../lib/config";
 import { Logout } from "@mui/icons-material";
 
 interface OtherNavbarProps {
-    cartItems: CartItem[];
-    onAdd: (item: CartItem) => void
-    onRemove: (item: CartItem) => void
-    onDelete: (item: CartItem) => void
-    onDeleteAll: () => void
+    // cartItems: CartItem[];
+    // onAdd: (item: CartItem) => void
+    // onRemove: (item: CartItem) => void
+    // onDelete: (item: CartItem) => void
+    // onDeleteAll: () => void
     setSignupOpen: (isOpen: boolean) => void
     setLoginOpen: (isOpen: boolean) => void
     handleLogoutClick: (e: React.MouseEvent<HTMLElement>) => void
@@ -21,7 +21,7 @@ interface OtherNavbarProps {
 }
 
 export default function OtherNavbar(props: OtherNavbarProps) {
-    const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen, setSignupOpen,
+    const { setLoginOpen, setSignupOpen,
         handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest
     } = props;
     const { authMember } = useGlobals()
@@ -54,11 +54,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                         <Box className={"  hover-line"}>
                             <NavLink to="/help" activeClassName={"underline"}  >Help</NavLink>
                         </Box>
-                       <Basket cartItems={cartItems}
-                            onAdd={onAdd}
-                            onRemove={onRemove}
-                            onDelete={onDelete}
-                            onDeleteAll={onDeleteAll} />
+                       <Basket />
                         {!authMember ? (
                             <Box>
                                   <Button className="login-button" variant="contained" style={{ background: "#3776CC", color: "#f8f8ff" }} onClick={() => setLoginOpen(true)}>

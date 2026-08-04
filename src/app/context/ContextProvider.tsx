@@ -2,6 +2,7 @@ import { ReactNode, useState } from "react";
 import Cookies from "universal-cookie";
 import { Member } from "../../lib/types/member";
 import { GlobalContext } from "../hooks/useGlobals";
+import useBasket from "../hooks/useBasket";
 
 
 
@@ -17,8 +18,8 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     console.log("==============VERIFY");
 
   const [orderBuilder, setOrderBuilder] = useState<Date>(new Date());
-
-    return (<GlobalContext.Provider value={{ authMember, setAuthMember, orderBuilder, setOrderBuilder }}>
+    const basket = useBasket();
+    return (<GlobalContext.Provider value={{ authMember, basket, setAuthMember, orderBuilder, setOrderBuilder }}>
         {children}
     </GlobalContext.Provider>);
 };
